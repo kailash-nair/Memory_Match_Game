@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Match Game</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="../css/memory_match.css">
+</head>
+<body>
+  <nav class="navbar" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="memory_match.html">
+        Memory Match
+      </a>
+
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="true" data-target="navbarMenu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <div id="navbarMenu" class="navbar-menu">
+      <div class="navbar-start">
+        <a class="navbar-item" href="memory_match.html">
+          Play Game
+        </a>
+        <a class="navbar-item" href="high_scores.html">
+          High Scores
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Memory Match</h1>
+    <p class="instructions">
+      Flip two cards at a time. If they match, they stay revealed. Match all pairs to win.
+    </p>
+
+    <div class="game-layout">
+      <div class="sidebar">
+        <div id="status-panel">
+          <h2>Game Status</h2>
+          <p><strong>Moves:</strong> <span id="moves">0</span></p>
+          <p><strong>Matches:</strong> <span id="matches">0</span> / <span id="total-pairs">8</span></p>
+          <p><strong>Time:</strong> <span id="time">0</span> s</p>
+        </div>
+
+        <div class="controls">
+          <button id="btn-new-game">New Game</button>
+          <button id="btn-reset">Reset (Same Board)</button>
+        </div>
+      </div>
+
+      <div class="board-section">
+        <h2>Board</h2>
+        <div id="board"></div>
+        <div id="message"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/memory_match.js"></script>
+  <script>
+    // Bulma navbar burger toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+      $navbarBurgers.forEach( el => {
+        el.addEventListener('click', () => {
+          const target = el.dataset.target;
+          const $target = document.getElementById(target);
+          el.classList.toggle('is-active');
+          $target.classList.toggle('is-active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
